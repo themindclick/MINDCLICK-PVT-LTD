@@ -8,13 +8,18 @@ export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phoneno: "",
     message: ""
   });
 
   const handleInputChange = (e) => {
+    const value = e.target.name === "phoneno"
+      ? e.target.value.replace(/\D/g, "").slice(0, 11)
+      : e.target.value;
+
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: value
     });
   };
 
@@ -30,7 +35,7 @@ export default function ContactPage() {
   };
 
   const handleSubmit = async () => {
-    if (!formData.name || !formData.email || !formData.message) {
+    if (!formData.name || !formData.email || !formData.phoneno || !formData.message) {
       setResult("❌ Please fill in all fields");
       return;
     }
@@ -41,6 +46,7 @@ export default function ContactPage() {
     const submitData = new FormData();
     submitData.append("name", formData.name);
     submitData.append("email", formData.email);
+    submitData.append("phoneno", formData.phoneno);
     submitData.append("message", formData.message);
     submitData.append("access_key", "084024ca-3131-47ba-bb06-99d940d71645");
 
@@ -54,7 +60,7 @@ export default function ContactPage() {
 
       if (data.success) {
         setResult("✅ Message sent successfully!");
-        setFormData({ name: "", email: "", message: "" });
+        setFormData({ name: "", email: "", phoneno: "", message: "" });
       } else {
         console.log("Error", data);
         setResult("❌ " + data.message);
@@ -138,7 +144,26 @@ export default function ContactPage() {
                   </div>
                 </div>
               </div>
-
+              {/* Phone Number Block */}
+              <div className="group">
+                <label className="block text-[#000047]/60 text-xs font-bold uppercase tracking-widest mb-2.5">Phone Number</label>
+                <div className="relative">
+                  <input
+                    type="tel"
+                    name="phoneno"
+                    value={formData.phoneno}
+                    onChange={handleInputChange}
+                      inputMode="numeric"
+                      maxLength={11}
+                    placeholder="071 234 5678"
+                    required
+                    className="w-full bg-white border-2 border-[#000047]/10 rounded-xl px-5 py-3.5 text-sm font-medium focus:outline-none focus:border-[#000047] transition-colors placeholder-[#000047]/30"
+                  />
+                  <div className="absolute right-4 top-1/2 -translate-y-1/2 text-[#000047]/30 group-focus-within:text-[#000047] transition-colors">
+                    <Phone className="w-4 h-4" />
+                  </div>
+                </div>
+              </div>
               {/* Message Block */}
               <div className="group">
                 <label className="block text-[#000047]/60 text-xs font-bold uppercase tracking-widest mb-2.5">System Architecture Objectives</label>

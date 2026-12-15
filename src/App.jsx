@@ -12,6 +12,8 @@ import ArticleView from './pages/ArticleView';
 
 import ContactPage from './components/ContactPage';
 
+import Offer from './pages/Offer';
+
 
 
 function App() {
@@ -24,6 +26,7 @@ function App() {
           <Route index element={<Home />} />
           
           <Route path="/about" element={<About />} />
+          <Route path="/offer" element={<Offer />} />
           <Route path="/contact" element={<ContactPage/>}/>
           
           <Route path="/solution" element={<SolutionsHub/>}/>

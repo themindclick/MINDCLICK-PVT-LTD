@@ -254,7 +254,7 @@ const Hero = () => {
                 </motion.button>
               </Link>
 
-              <Link to="/shop1" className="w-full sm:w-auto">
+              <Link to="/offer" className="w-full sm:w-auto">
                 <motion.button
                   whileHover={{ background: 'rgba(30,64,175,0.05)', scale: 1.02 }}
                   whileTap={{ scale: 0.97 }}
@@ -267,7 +267,7 @@ const Hero = () => {
                     cursor: 'pointer',
                   }}
                 >
-                  View Case Studies
+                  Offers
                 </motion.button>
               </Link>
 

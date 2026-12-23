@@ -1,6 +1,6 @@
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-
+import Offers from './pages/Offer';
 import ScrollToTop from './components/Layout/ScrollToTop';
 import SEOManager from './components/SEOManager';
 
@@ -11,6 +11,7 @@ import SolutionsHub from './pages/SolutionsHub';
 import AcademyLanding from './pages/AcademyLanding';
 import ArticleView from './pages/ArticleView';
 import ContactPage from './components/ContactPage';
+
 
 function App() {
   return (
@@ -29,6 +30,8 @@ function App() {
           <Route path="/solution" element={<SolutionsHub />} />
 
           <Route path="/education" element={<AcademyLanding />} />
+
+          <Route path="/offer" element={<Offers />} />
 
           <Route path="education/:slug" element={<ArticleView />} />
         </Route>

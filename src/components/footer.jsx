@@ -12,7 +12,6 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [
-    { name: "Solutions Matrix", path: "/shop1" },
     { name: "MindClick Academy", path: "/education" },
     { name: "About Agency", path: "/about" },
     { name: "Initiate Audit", path: "/contact" }
